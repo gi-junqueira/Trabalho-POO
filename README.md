@@ -1,76 +1,58 @@
-# 🍔 Restaurante Sabor & Cia — Sistema de Delivery
+# Sistema de Delivery - Projeto POO
 
-> 🚧 **Projeto em desenvolvimento** — disciplina de Programação Orientada a Objetos
+Projeto da disciplina de Programação Orientada a Objetos (em andamento).
 
-Sistema de pedidos para um restaurante que faz delivery, desenvolvido em **TypeScript** com foco em **Programação Orientada a Objetos**: as regras de negócio ficam em classes de um modelo de domínio, e o site só mostra o que o domínio calcula.
+A ideia é um sistema pra um restaurante que faz delivery. O cliente vê o cardápio, monta o pedido (pratos, bebidas, combos e adicionais), escolhe como vai pagar e se quer receber em casa ou retirar no balcão. O restaurante acompanha os pedidos do preparo até a entrega, e o sistema calcula o valor final sozinho, com taxa de entrega e promoções.
 
-## 📋 Sobre o sistema
+Feito em TypeScript. As regras de negócio ficam nas classes do domínio, não na tela.
 
-- O **cliente** vê o cardápio e monta o pedido com pratos, bebidas, combos e adicionais.
-- Ele escolhe a **forma de pagamento** e se quer **receber em casa** ou **retirar no balcão**.
-- O **restaurante** acompanha cada pedido desde o preparo até a entrega.
-- O sistema **calcula automaticamente o valor final**, com taxa de entrega e promoções.
+## Regras que vão ter
 
-## ⚙️ Principais regras de negócio (planejadas)
+- combo com desconto, e se algum item do combo acabar o combo fica indisponível
+- adicional só em prato que aceita (não dá pra colocar bacon no refri), máximo 3 por item
+- entrega até 10 km, taxa por distância, frete grátis acima de R$ 100
+- Pix com 5% de desconto, cartão em até 3x (só acima de R$ 60), dinheiro com troco
+- promoções não acumulam, o sistema aplica a melhor
+- pedido só pode ser alterado antes de confirmar e só pode ser cancelado antes de entrar em preparo
 
-| Área | Regras |
-|---|---|
-| **Cardápio** | Combos com desconto, calculados a partir dos itens que os compõem. Item em falta deixa o combo indisponível. |
-| **Adicionais** | Só podem ser colocados em pratos que os aceitam, com limite por item. |
-| **Entrega** | Raio máximo de atendimento, taxa por distância e frete grátis acima de um valor mínimo. |
-| **Pagamento** | Desconto no Pix, parcelamento no cartão com valor mínimo e troco no pagamento em dinheiro. |
-| **Promoções** | Vários tipos de promoção que não se somam: o sistema aplica automaticamente a mais vantajosa. |
-| **Pedido** | Ciclo de vida controlado: só altera enquanto é rascunho, o status só avança e o cancelamento só é aceito antes do preparo. |
+## Conceitos de POO usados
 
-## 🧱 Conceitos de POO que serão aplicados
+classes abstratas, herança, polimorfismo, interfaces, encapsulamento, composição e o padrão repository (igual no RPG).
 
-- **Classes abstratas e herança**: itens do cardápio, modalidades de entrega e formas de pagamento
-- **Polimorfismo**: cada tipo de item, entrega, pagamento e promoção faz seus próprios cálculos
-- **Interfaces**: promoções e repositório de dados
-- **Encapsulamento**: o pedido protege o próprio estado
-- **Composição**: combos formados por outros itens e pedidos formados por itens
-- **Padrão Repository**: persistência desacoplada do domínio (JSON)
-
-## 🗂️ Estrutura planejada
+## Estrutura
 
 ```
 src/
-├── dominio/        regras de negócio (cardápio, pedido, entrega, pagamento, promoção)
-├── persistencia/   salvar e carregar pedidos
-├── aplicacao/      serviços que ligam o domínio à persistência
-└── web/            API que o site usa
-public/             o site: loja do cliente e painel da cozinha
+  dominio/       regras de negócio
+  persistencia/  salvar e carregar pedidos (JSON)
+  aplicacao/     serviço que liga tudo
+  web/           API
+public/          site (loja e painel da cozinha)
 ```
 
-## 🛣️ Cronograma
+## Progresso
 
-- [x] Configuração do projeto
-- [ ] Itens do cardápio (pratos e bebidas)
-- [ ] Combos e cardápio
-- [ ] Itens do pedido e status
-- [ ] Modalidades de entrega
-- [ ] Formas de pagamento
-- [ ] Promoções
-- [ ] Cálculo do valor final
-- [ ] Ciclo de vida do pedido
-- [ ] Persistência
-- [ ] Serviço da aplicação
-- [ ] Demonstração das regras no terminal
-- [ ] API web
-- [ ] Site: loja do cliente
-- [ ] Site: painel da cozinha e documentação final
+- [x] configuração do projeto
+- [ ] itens do cardápio (pratos e bebidas)
+- [ ] combos e cardápio
+- [ ] itens do pedido e status
+- [ ] entrega / retirada
+- [ ] formas de pagamento
+- [ ] promoções
+- [ ] cálculo do valor final
+- [ ] ciclo de vida do pedido
+- [ ] persistência
+- [ ] serviço
+- [ ] demo no terminal
+- [ ] API
+- [ ] site - loja
+- [ ] site - painel da cozinha
 
-## 🛠️ Tecnologias
+## Como rodar
 
-- [TypeScript](https://www.typescriptlang.org/)
-- [Node.js](https://nodejs.org/) + [Express](https://expressjs.com/) (API)
-- HTML, CSS e JavaScript (site)
-
-## ▶️ Como executar
-
-```bash
+```
 npm install
-npm run check   # verifica se o projeto compila
+npm run check
 ```
 
-*Os comandos para usar o sistema serão adicionados conforme o desenvolvimento avança.*
+(ainda não tem o que rodar, vou atualizando aqui)
