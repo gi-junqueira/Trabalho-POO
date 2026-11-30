@@ -33,7 +33,7 @@ public/          site (loja e painel da cozinha)
 ## Progresso
 
 - [x] configuração do projeto
-- [ ] itens do cardápio (pratos e bebidas)
+- [x] itens do cardápio (pratos e bebidas)
 - [ ] combos e cardápio
 - [ ] itens do pedido e status
 - [ ] entrega / retirada
