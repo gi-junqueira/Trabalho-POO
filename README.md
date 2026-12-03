@@ -36,8 +36,8 @@ public/          site (loja e painel da cozinha)
 - [x] itens do cardápio (pratos e bebidas)
 - [x] combos e cardápio
 - [x] itens do pedido e status
-- [ ] entrega / retirada
-- [ ] formas de pagamento
+- [x] entrega / retirada
+- [x] formas de pagamento
 - [ ] promoções
 - [ ] cálculo do valor final
 - [ ] ciclo de vida do pedido
