@@ -43,7 +43,7 @@ public/          site (loja e painel da cozinha)
 - [x] ciclo de vida do pedido
 - [x] persistência
 - [x] serviço
-- [ ] demo no terminal
+- [x] demo no terminal
 - [ ] API
 - [ ] site - loja
 - [ ] site - painel da cozinha
