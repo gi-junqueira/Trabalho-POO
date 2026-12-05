@@ -38,11 +38,11 @@ public/          site (loja e painel da cozinha)
 - [x] itens do pedido e status
 - [x] entrega / retirada
 - [x] formas de pagamento
-- [ ] promoções
-- [ ] cálculo do valor final
-- [ ] ciclo de vida do pedido
-- [ ] persistência
-- [ ] serviço
+- [x] promoções
+- [x] cálculo do valor final
+- [x] ciclo de vida do pedido
+- [x] persistência
+- [x] serviço
 - [ ] demo no terminal
 - [ ] API
 - [ ] site - loja
