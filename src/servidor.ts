@@ -11,7 +11,11 @@ import { criarRotas } from "./web/rotas";
 const cardapio = criarCardapioPadrao();
 const promocoes = criarPromocoesAtivas();
 const calculadora = new CalculadoraDePreco(promocoes);
-const repositorio = new JsonPedidoRepository("dados/pedidos.json", cardapio);
+// Caminho do arquivo de pedidos configurável por ambiente.
+// Padrão: "dados/pedidos.json" (local). Em produção, aponte CAMINHO_PEDIDOS
+// para um disco persistente (ex.: "/data/pedidos.json") para os dados sobreviverem a restarts.
+const caminhoPedidos = process.env.CAMINHO_PEDIDOS ?? "dados/pedidos.json";
+const repositorio = new JsonPedidoRepository(caminhoPedidos, cardapio);
 const servico = new ServicoPedidos(repositorio, calculadora);
 
 const app = express();

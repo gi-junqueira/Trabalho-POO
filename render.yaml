@@ -1,0 +1,18 @@
+# Deploy no Render (https://render.com)
+# Este arquivo descreve o serviço. Com ele, basta conectar o repositório
+# no Render que a configuração abaixo é aplicada automaticamente.
+services:
+  - type: web
+    name: sabor-e-cia
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      # O Render injeta PORT automaticamente; o servidor já lê de process.env.PORT.
+      # Caminho dos pedidos. No plano grátis o disco é efêmero (pedidos somem
+      # em cada restart/deploy). Para persistência real, use um Persistent Disk
+      # montado em /data (requer plano pago) e defina CAMINHO_PEDIDOS=/data/pedidos.json.
+      - key: CAMINHO_PEDIDOS
+        value: dados/pedidos.json

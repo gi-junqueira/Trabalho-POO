@@ -4,7 +4,8 @@
   "description": "Sistema de pedidos para restaurante com delivery - projeto de Programação Orientada a Objetos em TypeScript",
   "private": true,
   "scripts": {
-    "start": "tsx src/servidor.ts",
+    "dev": "tsx src/servidor.ts",
+    "start": "node dist/servidor.js",
     "demo": "tsx src/demo.ts",
     "build": "tsc",
     "check": "tsc --noEmit"

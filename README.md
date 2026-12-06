@@ -44,15 +44,45 @@ public/          site (loja e painel da cozinha)
 - [x] persistência
 - [x] serviço
 - [x] demo no terminal
-- [ ] API
-- [ ] site - loja
-- [ ] site - painel da cozinha
+- [x] API
+- [x] site - loja
+- [x] site - painel da cozinha
 
 ## Como rodar
 
 ```
 npm install
-npm run check
+npm run check   # confere tipos
+npm run dev     # sobe o servidor em http://localhost:3000 (desenvolvimento)
+npm run demo    # roda a demonstração no terminal
 ```
 
-(ainda não tem o que rodar, vou atualizando aqui)
+Para rodar como em produção (versão compilada):
+
+```
+npm run build   # gera a pasta dist/
+npm start       # node dist/servidor.js
+```
+
+Variáveis de ambiente:
+
+- `PORT` — porta do servidor (padrão 3000; o Render injeta automaticamente)
+- `CAMINHO_PEDIDOS` — caminho do arquivo de pedidos (padrão `dados/pedidos.json`)
+
+## Deploy (Render)
+
+O projeto já está pronto para subir no [Render](https://render.com), no plano grátis:
+
+1. Crie uma conta e clique em **New → Web Service**.
+2. Conecte este repositório do GitHub.
+3. O Render detecta o `render.yaml` e preenche tudo sozinho. Se preferir configurar na mão:
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm start`
+4. Clique em **Create Web Service** e aguarde o build.
+
+Observação sobre os dados: no plano grátis o disco é **efêmero** — os pedidos
+são salvos em JSON mas somem a cada restart/deploy. Para persistência de
+verdade, use um Persistent Disk (plano pago) montado em `/data` e defina
+`CAMINHO_PEDIDOS=/data/pedidos.json`. Como a persistência fica isolada atrás da
+interface `PedidoRepository`, também é possível trocar por um banco de dados no
+futuro sem alterar o domínio nem o serviço.
