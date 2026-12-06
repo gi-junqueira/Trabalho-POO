@@ -1,0 +1,543 @@
+/* ============ Tokens ============ */
+:root {
+  --verde: #1e5b3c;
+  --verde-escuro: #143f29;
+  --mostarda: #f3b61f;
+  --tinta: #1c2620;
+  --tinta-suave: #5a6b60;
+  --azulejo: #edf2ee;
+  --linha: #d5ded8;
+  --branco: #ffffff;
+  --pimenta: #c8372d;
+
+  --fonte-titulo: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --fonte-texto: "Rethink Sans", "Segoe UI", system-ui, sans-serif;
+
+  --raio-pequeno: 6px;
+  --raio: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--branco);
+}
+
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.15; margin: 0; }
+
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+:focus-visible { outline: 3px solid var(--mostarda); outline-offset: 2px; }
+
+input, select {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-pequeno);
+  background: var(--branco);
+  color: var(--tinta);
+}
+
+[hidden] { display: none !important; }
+
+/* ============ Placa (cabeçalho) — o elemento marcante ============ */
+.placa {
+  background: var(--verde);
+  color: var(--branco);
+  padding: 28px 20px 24px;
+}
+
+.placa__moldura {
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 3px double var(--mostarda);
+  border-radius: 4px;
+  padding: 22px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.placa__nome {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mostarda);
+  text-shadow: 3px 3px 0 var(--verde-escuro);
+}
+
+.placa__slogan { margin: 4px 0 0; font-size: 1.05rem; opacity: 0.9; }
+
+.placa__info {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.95rem;
+}
+
+.placa__info strong { color: var(--mostarda); font-weight: 600; }
+
+.placa__link {
+  color: var(--branco);
+  font-weight: 600;
+}
+
+/* ============ Promoções ============ */
+.promos {
+  max-width: 1120px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.promo {
+  background: #fff6dc;
+  border: 1px solid #f0d58a;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+/* ============ Abas de categoria ============ */
+.abas {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--branco);
+  border-bottom: 1px solid var(--linha);
+  margin-top: 16px;
+}
+
+.abas__lista {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 4px;
+}
+
+.aba {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 14px 14px 11px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.aba[aria-current="true"] { color: var(--verde); border-bottom-color: var(--verde); }
+
+/* ============ Loja: cardápio + sacola ============ */
+.loja {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 120px;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+.categoria { scroll-margin-top: 64px; margin-bottom: 36px; }
+.categoria h2 { font-size: 1.6rem; margin-bottom: 14px; }
+
+.itens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr 92px;
+  gap: 14px;
+  text-align: left;
+  padding: 16px;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  color: inherit;
+}
+
+.item:hover:not(:disabled) { border-color: var(--verde); }
+
+.item__nome { font-weight: 700; font-size: 1.05rem; }
+.item__texto { color: var(--tinta-suave); font-size: 0.9rem; margin: 4px 0 10px; }
+.item__preco { font-weight: 700; color: var(--verde); }
+.item__esgotado { color: var(--pimenta); font-weight: 600; font-size: 0.9rem; }
+
+.item__foto {
+  width: 92px;
+  height: 92px;
+  border-radius: var(--raio-pequeno);
+  background: var(--azulejo);
+  display: grid;
+  place-items: center;
+  font-size: 2.8rem;
+}
+
+.item:disabled { opacity: 1; }
+.item:disabled .item__foto { filter: grayscale(1); opacity: 0.5; }
+
+/* ============ Sacola ============ */
+.sacola {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 20px;
+  background: var(--branco);
+}
+
+.sacola__topo { display: flex; justify-content: space-between; align-items: center; }
+.sacola h2 { font-size: 1.35rem; }
+.sacola h3 { font-size: 1rem; margin: 20px 0 8px; }
+
+.sacola__fechar { display: none; background: none; border: none; font-size: 1.5rem; }
+
+.sacola__vazia { color: var(--tinta-suave); padding: 24px 0 8px; }
+
+.linha-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--azulejo);
+}
+
+.linha-item__valor { font-weight: 600; }
+
+.contador { display: inline-flex; align-items: center; gap: 10px; }
+.contador button {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--linha);
+  background: var(--branco);
+  color: var(--verde);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.campo { display: block; margin-bottom: 10px; }
+.campo span { display: block; font-size: 0.9rem; margin-bottom: 4px; color: var(--tinta-suave); }
+
+.opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.opcoes--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.opcao { position: relative; }
+.opcao input { position: absolute; opacity: 0; }
+.opcao span {
+  display: block;
+  text-align: center;
+  padding: 10px 6px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-pequeno);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.opcao input:checked + span { border-color: var(--verde); background: var(--azulejo); color: var(--verde); }
+.opcao input:focus-visible + span { outline: 3px solid var(--mostarda); outline-offset: 2px; }
+
+.resumo { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--linha); }
+.resumo__linha { display: flex; justify-content: space-between; padding: 3px 0; font-size: 0.95rem; }
+.resumo__linha--desconto { color: var(--verde); }
+.resumo__linha--total { font-weight: 800; font-size: 1.2rem; padding-top: 8px; }
+.resumo__nota { font-size: 0.85rem; color: var(--tinta-suave); }
+
+.avisos { margin: 12px 0 0; padding: 0; list-style: none; }
+.avisos li {
+  color: var(--pimenta);
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  background: #fbecea;
+  border-radius: var(--raio-pequeno);
+  margin-bottom: 6px;
+}
+
+.botao {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  border: none;
+  border-radius: var(--raio-pequeno);
+  background: var(--verde);
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.botao:hover:not(:disabled) { background: var(--verde-escuro); }
+
+.botao--secundario { background: var(--azulejo); color: var(--verde); }
+.botao--secundario:hover:not(:disabled) { background: var(--linha); }
+
+/* Barra da sacola (celular) */
+.barra-sacola {
+  display: none;
+  position: fixed;
+  left: 12px; right: 12px; bottom: 12px;
+  z-index: 10;
+  padding: 14px 18px;
+  border: none;
+  border-radius: var(--raio);
+  background: var(--verde);
+  color: var(--branco);
+  font-weight: 700;
+  justify-content: space-between;
+}
+
+/* ============ Janela do item ============ */
+dialog {
+  border: none;
+  border-radius: var(--raio);
+  padding: 0;
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  color: var(--tinta);
+}
+dialog::backdrop { background: rgb(20 63 41 / 0.55); }
+
+.janela__foto {
+  background: var(--azulejo);
+  display: grid;
+  place-items: center;
+  font-size: 5rem;
+  height: 160px;
+}
+.janela__corpo { padding: 20px 22px 22px; }
+.janela__corpo h2 { font-size: 1.6rem; }
+.janela__texto { color: var(--tinta-suave); margin: 6px 0 4px; }
+.janela__fechar {
+  position: absolute; top: 10px; right: 10px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--branco);
+  font-size: 1.2rem;
+}
+
+.adicional {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--azulejo);
+}
+.adicional input { width: 20px; height: 20px; accent-color: var(--verde); }
+.adicional__nome { flex: 1; }
+.adicional__preco { color: var(--tinta-suave); }
+
+.janela__rodape { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
+.janela__rodape .botao { margin-top: 0; }
+
+/* ============ Acompanhamento ============ */
+.acompanhamento {
+  max-width: 620px;
+  margin: 32px auto 80px;
+  padding: 0 20px;
+}
+.acompanhamento h2 { font-size: 2rem; }
+.acompanhamento__tempo { color: var(--tinta-suave); margin: 6px 0 24px; }
+
+.etapas { list-style: none; margin: 0 0 28px; padding: 0; }
+.etapa {
+  position: relative;
+  padding: 0 0 22px 40px;
+  color: var(--tinta-suave);
+}
+.etapa::before {
+  content: "";
+  position: absolute; left: 0; top: 2px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--linha);
+  background: var(--branco);
+}
+.etapa::after {
+  content: "";
+  position: absolute; left: 11px; top: 26px; bottom: 2px;
+  width: 2px;
+  background: var(--linha);
+}
+.etapa:last-child::after { display: none; }
+.etapa--feita { color: var(--tinta); }
+.etapa--feita::before { background: var(--verde); border-color: var(--verde); }
+.etapa--feita::after { background: var(--verde); }
+.etapa--atual { color: var(--tinta); font-weight: 700; }
+.etapa--atual::before { border-color: var(--verde); border-width: 6px; }
+.etapa__hora { display: block; font-size: 0.85rem; font-weight: 400; color: var(--tinta-suave); }
+
+.cancelado {
+  padding: 14px 16px;
+  border-radius: var(--raio-pequeno);
+  background: #fbecea;
+  color: var(--pimenta);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.cartao-pedido {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 16px 18px;
+}
+
+/* ============ Avisos flutuantes ============ */
+.toasts {
+  position: fixed;
+  top: 16px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: grid;
+  gap: 8px;
+  width: min(440px, calc(100vw - 24px));
+}
+.toast {
+  padding: 12px 16px;
+  border-radius: var(--raio-pequeno);
+  background: var(--tinta);
+  color: var(--branco);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+.toast--erro { background: var(--pimenta); }
+.toast--ok { background: var(--verde); }
+
+/* ============ Painel do restaurante ============ */
+.painel-topo {
+  background: var(--verde);
+  color: var(--branco);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.painel-topo h1 { font-size: 1.5rem; color: var(--mostarda); }
+.painel-topo nav { display: flex; gap: 6px; }
+.painel-topo nav button {
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  color: var(--branco);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+}
+.painel-topo nav button[aria-current="true"] { background: var(--mostarda); border-color: var(--mostarda); color: var(--tinta); }
+.painel-topo a { color: var(--branco); }
+
+.quadro {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(230px, 1fr));
+  gap: 14px;
+  padding: 20px;
+  overflow-x: auto;
+  min-height: calc(100vh - 64px);
+  background: var(--azulejo);
+}
+
+.coluna h2 {
+  font-size: 1.05rem;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.coluna__qtd {
+  background: var(--branco);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-family: var(--fonte-texto);
+  font-size: 0.9rem;
+}
+.coluna__vazia { color: var(--tinta-suave); font-size: 0.9rem; }
+
+.ficha {
+  background: var(--branco);
+  border-radius: var(--raio-pequeno);
+  border-left: 4px solid var(--verde);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+.ficha--retirada { border-left-color: var(--mostarda); }
+.ficha--cancelado { border-left-color: var(--pimenta); opacity: 0.75; }
+.ficha__topo { display: flex; justify-content: space-between; font-weight: 700; font-size: 1rem; }
+.ficha__tipo { color: var(--tinta-suave); margin: 2px 0 8px; }
+.ficha ul { margin: 0 0 8px; padding-left: 18px; }
+.ficha__total { font-weight: 700; }
+.ficha__acoes { display: flex; gap: 6px; margin-top: 10px; }
+.ficha__acoes button {
+  flex: 1;
+  padding: 8px;
+  border-radius: var(--raio-pequeno);
+  border: none;
+  font-weight: 600;
+  background: var(--verde);
+  color: var(--branco);
+}
+.ficha__acoes .cancelar { flex: 0 0 auto; background: #fbecea; color: var(--pimenta); }
+
+.estoque { max-width: 720px; margin: 0 auto; padding: 24px 20px; }
+.estoque h2 { margin-bottom: 4px; }
+.estoque p { color: var(--tinta-suave); margin-top: 0; }
+.estoque__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.estoque__item small { display: block; color: var(--tinta-suave); }
+.estoque__item button {
+  min-width: 130px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--verde);
+  background: var(--branco);
+  color: var(--verde);
+  font-weight: 600;
+}
+.estoque__item button.esgotado { border-color: var(--pimenta); color: var(--pimenta); }
+.estoque__item--automatico button { border-style: dashed; }
+
+/* ============ Celular ============ */
+@media (max-width: 860px) {
+  .loja { grid-template-columns: 1fr; }
+
+  .sacola {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: 0;
+    max-height: none;
+    border-radius: 0;
+    z-index: 20;
+  }
+  .sacola--aberta { display: block; }
+  .sacola__fechar { display: block; }
+
+  .barra-sacola:not([hidden]) { display: flex; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast { animation: entrar 0.2s ease-out; }
+  @keyframes entrar { from { transform: translateY(-8px); opacity: 0; } }
+}
+
+.resumo__linha span:last-child { white-space: nowrap; padding-left: 12px; }

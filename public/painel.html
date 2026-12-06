@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da cozinha — Sabor & Cia</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Rethink+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="painel-topo">
+    <h1>Sabor &amp; Cia — painel da cozinha</h1>
+    <nav aria-label="Seções do painel">
+      <button data-secao="pedidos" aria-current="true">Pedidos</button>
+      <button data-secao="estoque" aria-current="false">Cardápio do dia</button>
+    </nav>
+    <a href="/" target="_blank">Abrir a loja</a>
+  </header>
+
+  <main>
+    <div class="quadro" id="quadro" aria-live="polite"></div>
+
+    <section class="estoque" id="estoque" hidden>
+      <h2>Cardápio do dia</h2>
+      <p>Marque o que acabou. Combos com algum item esgotado saem da loja sozinhos.</p>
+      <div id="lista-estoque"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/painel.js"></script>
+</body>
+</html>

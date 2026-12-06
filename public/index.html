@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabor & Cia — peça pelo site</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Rethink+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="placa">
+    <div class="placa__moldura">
+      <div>
+        <h1 class="placa__nome">Sabor &amp; Cia</h1>
+        <p class="placa__slogan">Lanches e pratos feitos na hora, desde 1998.</p>
+      </div>
+      <ul class="placa__info" id="info"></ul>
+    </div>
+  </header>
+
+  <!-- ===== Loja ===== -->
+  <div id="tela-loja">
+    <section class="promos" id="promos" aria-label="Promoções de hoje"></section>
+
+    <nav class="abas" aria-label="Categorias">
+      <div class="abas__lista" id="abas"></div>
+    </nav>
+
+    <main class="loja">
+      <div id="cardapio"></div>
+
+      <aside class="sacola" id="sacola" aria-label="Sua sacola">
+        <div class="sacola__topo">
+          <h2>Sua sacola</h2>
+          <button class="sacola__fechar" id="fechar-sacola" aria-label="Fechar sacola">✕</button>
+        </div>
+
+        <p class="sacola__vazia" id="sacola-vazia">Sua sacola está vazia. Escolha um item do cardápio para começar.</p>
+
+        <div id="sacola-conteudo" hidden>
+          <div id="sacola-itens"></div>
+
+          <h3>Seu nome</h3>
+          <label class="campo"><input id="cliente" autocomplete="name" placeholder="Como chamamos você?"></label>
+
+          <h3>Como você quer receber?</h3>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="modalidade" value="ENTREGA" checked><span>🛵 Entrega</span></label>
+            <label class="opcao"><input type="radio" name="modalidade" value="RETIRADA"><span>🏪 Retirar no balcão</span></label>
+          </div>
+          <div id="campos-entrega">
+            <label class="campo"><span>Bairro</span><select id="bairro"></select></label>
+            <label class="campo"><span>Rua e número</span><input id="endereco" autocomplete="street-address" placeholder="Rua das Flores, 123"></label>
+          </div>
+
+          <h3>Pagamento</h3>
+          <div class="opcoes opcoes--3">
+            <label class="opcao"><input type="radio" name="pagamento" value="PIX" checked><span>Pix</span></label>
+            <label class="opcao"><input type="radio" name="pagamento" value="CARTAO"><span>Cartão</span></label>
+            <label class="opcao"><input type="radio" name="pagamento" value="DINHEIRO"><span>Dinheiro</span></label>
+          </div>
+          <label class="campo" id="campo-parcelas" hidden><span>Parcelas</span><select id="parcelas"></select></label>
+          <label class="campo" id="campo-troco" hidden><span>Vai pagar com quanto?</span><input id="valor-entregue" inputmode="decimal" placeholder="Ex.: 100"></label>
+
+          <div class="resumo" id="resumo"></div>
+          <ul class="avisos" id="avisos"></ul>
+
+          <button class="botao" id="fazer-pedido">Fazer pedido</button>
+        </div>
+      </aside>
+    </main>
+
+    <button class="barra-sacola" id="barra-sacola" hidden>
+      <span id="barra-qtd">Ver sacola</span>
+      <span id="barra-total"></span>
+    </button>
+  </div>
+
+  <!-- ===== Acompanhamento do pedido ===== -->
+  <section class="acompanhamento" id="tela-acompanhamento" hidden aria-live="polite"></section>
+
+  <!-- ===== Janela do item ===== -->
+  <dialog id="janela-item">
+    <form method="dialog" id="form-item">
+      <button class="janela__fechar" value="cancelar" aria-label="Fechar">✕</button>
+      <div class="janela__foto" id="janela-foto"></div>
+      <div class="janela__corpo">
+        <h2 id="janela-nome"></h2>
+        <p class="janela__texto" id="janela-texto"></p>
+        <p class="item__preco" id="janela-preco"></p>
+        <div id="janela-adicionais"></div>
+        <div class="janela__rodape">
+          <div class="contador">
+            <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
+            <span id="quantidade" aria-live="polite">1</span>
+            <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
+          </div>
+          <button class="botao" value="adicionar">Adicionar à sacola</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/cliente.js"></script>
+</body>
+</html>
