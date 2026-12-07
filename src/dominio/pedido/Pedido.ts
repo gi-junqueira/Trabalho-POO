@@ -177,13 +177,45 @@ export class Pedido {
     return this.historico;
   }
 
-  // ---------- Usado pelo repositório para reconstruir um pedido salvo ----------
-  // (mesma ideia do Personagem.restaurarEstado do RPG)
+  // ---------- Reconstrução de um pedido salvo (usado pelo repositório) ----------
+  //
+  // Em vez de um método de instância público (como o antigo restaurarEstado), que
+  // deixaria qualquer código pular um pedido já existente direto para ENTREGUE,
+  // a restauração é uma FÁBRICA ESTÁTICA: ela só cria um objeto NOVO. Um pedido
+  // que já está em memória continua mudando de estado apenas pelas regras
+  // (confirmar, avancarStatus, cancelar).
+  //
+  // Por estar dentro da classe, a fábrica pode mexer nos campos privados, então:
+  //  - os itens salvos entram SEM a checagem de disponibilidade (essa regra vale
+  //    só para montar um pedido novo; um item esgotado hoje não invalida um
+  //    pedido feito ontem);
+  //  - o estado salvo passa por uma checagem de coerência antes de ser aceito.
+  //
+  // Meio-termo consciente: o TypeScript não tem "friend"/visibilidade de pacote,
+  // então a fábrica continua acessível a qualquer código. O ganho é que ela não
+  // altera pedidos existentes e recusa estados incoerentes.
 
-  restaurarEstado(status: StatusPedido, historico: RegistroStatus[], resumo: ResumoValores | null): void {
-    this.status = status;
-    this.historico = [...historico];
-    this.resumoConfirmado = resumo;
+  static restaurar(dados: {
+    id: number;
+    cliente: string;
+    itens: ItemPedido[];
+    modalidade: Modalidade | null;
+    pagamento: FormaPagamento | null;
+    status: StatusPedido;
+    historico: RegistroStatus[];
+    resumo: ResumoValores | null;
+  }): Pedido {
+    const pedido = new Pedido(dados.id, dados.cliente);
+
+    pedido.itens.push(...dados.itens);
+    pedido.modalidade = dados.modalidade;
+    pedido.pagamento = dados.pagamento;
+    pedido.status = dados.status;
+    pedido.historico = [...dados.historico];
+    pedido.resumoConfirmado = dados.resumo;
+
+    pedido.validarEstadoRestaurado();
+    return pedido;
   }
 
   getResumoConfirmado(): ResumoValores | null {
@@ -195,6 +227,37 @@ export class Pedido {
   private garantirRascunho(): void {
     if (this.status !== StatusPedido.RASCUNHO) {
       throw new Error(`Pedido #${this.id} já foi confirmado e não pode ser alterado.`);
+    }
+  }
+
+  /** Recusa um estado salvo que as regras do pedido nunca teriam produzido. */
+  private validarEstadoRestaurado(): void {
+    const ultimo = this.historico[this.historico.length - 1];
+
+    if (!ultimo || this.historico[0].status !== StatusPedido.RASCUNHO || ultimo.status !== this.status) {
+      throw new Error(`Pedido #${this.id}: histórico salvo não confere com o status ${this.status}.`);
+    }
+
+    if (this.status === StatusPedido.RASCUNHO) {
+      return;
+    }
+
+    if (this.status === StatusPedido.CANCELADO) {
+      // Só cancela antes do preparo: o status anterior tem que ser RASCUNHO ou CONFIRMADO.
+      const anterior = this.historico[this.historico.length - 2]?.status;
+      if (anterior !== StatusPedido.RASCUNHO && anterior !== StatusPedido.CONFIRMADO) {
+        throw new Error(`Pedido #${this.id}: cancelamento salvo depois do preparo.`);
+      }
+      return;
+    }
+
+    // Daqui para frente o pedido foi confirmado: precisa ter o que confirmar() exige.
+    if (this.itens.length === 0 || !this.modalidade || !this.pagamento || !this.resumoConfirmado) {
+      throw new Error(`Pedido #${this.id}: pedido ${this.status} salvo sem itens, modalidade, pagamento ou valores.`);
+    }
+
+    if (!this.modalidade.getFluxo().includes(this.status)) {
+      throw new Error(`Pedido #${this.id}: status ${this.status} não existe para ${this.modalidade.descrever()}.`);
     }
   }
 

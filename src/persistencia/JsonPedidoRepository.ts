@@ -9,6 +9,7 @@ import { FormaPagamento, TipoPagamento } from "../dominio/pagamento/FormaPagamen
 import { PagamentoDinheiro } from "../dominio/pagamento/PagamentoDinheiro";
 import { Pix } from "../dominio/pagamento/Pix";
 import { ResumoValores } from "../dominio/pedido/CalculadoraDePreco";
+import { ItemPedido } from "../dominio/pedido/ItemPedido";
 import { Pedido, RegistroStatus } from "../dominio/pedido/Pedido";
 import { StatusPedido } from "../dominio/pedido/StatusPedido";
 import { PedidoRepository } from "./PedidoRepository";
@@ -103,33 +104,34 @@ export class JsonPedidoRepository implements PedidoRepository {
   // ---------- Dados -> objeto ----------
 
   private paraPedido(dados: PedidoData): Pedido {
-    const pedido = new Pedido(dados.id, dados.cliente);
+    // Restaura um item SALVO (não é "adicionar item novo"): o ItemPedido ainda
+    // valida quantidade e adicionais, mas a disponibilidade atual do cardápio
+    // não importa, porque o item pode ter esgotado depois que o pedido foi feito.
+    const itens = dados.itens.map(
+      itemData =>
+        new ItemPedido(
+          this.cardapio.buscarItem(itemData.itemId),
+          itemData.quantidade,
+          itemData.adicionais.map(id => this.cardapio.buscarAdicional(id))
+        )
+    );
 
-    // Remonta como rascunho (passando pelas mesmas validações)...
-    for (const itemData of dados.itens) {
-      pedido.adicionarItem(
-        this.cardapio.buscarItem(itemData.itemId),
-        itemData.quantidade,
-        itemData.adicionais.map(id => this.cardapio.buscarAdicional(id))
-      );
-    }
+    const modalidade = !dados.modalidade
+      ? null
+      : dados.modalidade.tipo === "ENTREGA"
+        ? new EntregaDomicilio(dados.modalidade.endereco, dados.modalidade.distanciaKm)
+        : new RetiradaBalcao();
 
-    if (dados.modalidade) {
-      pedido.definirModalidade(
-        dados.modalidade.tipo === "ENTREGA"
-          ? new EntregaDomicilio(dados.modalidade.endereco, dados.modalidade.distanciaKm)
-          : new RetiradaBalcao()
-      );
-    }
-
-    if (dados.pagamento) {
-      pedido.definirPagamento(this.criarPagamento(dados.pagamento));
-    }
-
-    // ...e depois restaura o status salvo.
-    pedido.restaurarEstado(dados.status, dados.historico, dados.resumo);
-
-    return pedido;
+    return Pedido.restaurar({
+      id: dados.id,
+      cliente: dados.cliente,
+      itens,
+      modalidade,
+      pagamento: dados.pagamento ? this.criarPagamento(dados.pagamento) : null,
+      status: dados.status,
+      historico: dados.historico,
+      resumo: dados.resumo,
+    });
   }
 
   private criarPagamento(dados: NonNullable<PedidoData["pagamento"]>): FormaPagamento {
