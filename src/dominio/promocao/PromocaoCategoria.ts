@@ -3,7 +3,7 @@ import { Categoria } from "../cardapio/ItemCardapio";
 import { ItemPedido } from "../pedido/ItemPedido";
 import { Promocao } from "./Promocao";
 
-/** Ex.: "15% off em todos os combos". */
+// ex: 15% off em todos os combos
 export class PromocaoCategoria implements Promocao {
   readonly descricao: string;
 

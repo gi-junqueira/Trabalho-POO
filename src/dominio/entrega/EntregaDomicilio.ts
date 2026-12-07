@@ -2,12 +2,12 @@ import { StatusPedido } from "../pedido/StatusPedido";
 import { Modalidade, TipoModalidade } from "./Modalidade";
 
 export class EntregaDomicilio extends Modalidade {
-  // Regras de negócio da entrega, em um lugar só:
+  // regras da entrega
   static readonly RAIO_MAXIMO_KM = 10;
   static readonly KM_INCLUSOS = 3;
-  static readonly TAXA_BASE = 500; // R$ 5,00 até 3 km
-  static readonly VALOR_POR_KM_EXTRA = 150; // R$ 1,50 por km além de 3 km
-  static readonly FRETE_GRATIS_A_PARTIR_DE = 10000; // pedidos de R$ 100,00 ou mais
+  static readonly TAXA_BASE = 500; // R$ 5 até 3 km
+  static readonly VALOR_POR_KM_EXTRA = 150; // R$ 1,50 por km extra
+  static readonly FRETE_GRATIS_A_PARTIR_DE = 10000; // frete grátis a partir de R$ 100
 
   constructor(
     public readonly endereco: string,
@@ -43,7 +43,7 @@ export class EntregaDomicilio extends Modalidade {
     return EntregaDomicilio.TAXA_BASE + kmExtras * EntregaDomicilio.VALOR_POR_KM_EXTRA;
   }
 
-  /** 10 min para sair + 3 min por km. */
+  // 10 min para sair + 3 min por km
   getTempoAdicional(): number {
     return 10 + Math.ceil(this.distanciaKm * 3);
   }

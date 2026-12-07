@@ -1,7 +1,7 @@
 import { Pedido } from "../dominio/pedido/Pedido";
 import { PedidoRepository } from "./PedidoRepository";
 
-/** Guarda os pedidos só na memória (some ao fechar o programa). Usado na demonstração. */
+// guarda só em memória, usado na demo
 export class MemoriaPedidoRepository implements PedidoRepository {
   private readonly pedidos = new Map<number, Pedido>();
 

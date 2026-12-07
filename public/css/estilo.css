@@ -1,4 +1,4 @@
-/* ============ Tokens ============ */
+/* Tokens */
 :root {
   --verde: #1e5b3c;
   --verde-escuro: #143f29;
@@ -47,7 +47,7 @@ input, select {
 
 [hidden] { display: none !important; }
 
-/* ============ Placa (cabeçalho) — o elemento marcante ============ */
+/* Placa / cabeçalho */
 .placa {
   background: var(--verde);
   color: var(--branco);
@@ -94,7 +94,7 @@ input, select {
   font-weight: 600;
 }
 
-/* ============ Promoções ============ */
+/* Promoções */
 .promos {
   max-width: 1120px;
   margin: 20px auto 0;
@@ -112,7 +112,7 @@ input, select {
   font-size: 0.9rem;
 }
 
-/* ============ Abas de categoria ============ */
+/* Abas de categoria */
 .abas {
   position: sticky;
   top: 0;
@@ -141,7 +141,7 @@ input, select {
 
 .aba[aria-current="true"] { color: var(--verde); border-bottom-color: var(--verde); }
 
-/* ============ Loja: cardápio + sacola ============ */
+/* Loja: cardápio + sacola */
 .loja {
   max-width: 1120px;
   margin: 0 auto;
@@ -193,7 +193,7 @@ input, select {
 .item:disabled { opacity: 1; }
 .item:disabled .item__foto { filter: grayscale(1); opacity: 0.5; }
 
-/* ============ Sacola ============ */
+/* Sacola */
 .sacola {
   position: sticky;
   top: 72px;
@@ -301,7 +301,7 @@ input, select {
   justify-content: space-between;
 }
 
-/* ============ Janela do item ============ */
+/* Janela do item */
 dialog {
   border: none;
   border-radius: var(--raio);
@@ -345,7 +345,7 @@ dialog::backdrop { background: rgb(20 63 41 / 0.55); }
 .janela__rodape { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
 .janela__rodape .botao { margin-top: 0; }
 
-/* ============ Acompanhamento ============ */
+/* Acompanhamento */
 .acompanhamento {
   max-width: 620px;
   margin: 32px auto 80px;
@@ -397,7 +397,7 @@ dialog::backdrop { background: rgb(20 63 41 / 0.55); }
   padding: 16px 18px;
 }
 
-/* ============ Avisos flutuantes ============ */
+/* Avisos flutuantes */
 .toasts {
   position: fixed;
   top: 16px; left: 50%;
@@ -417,7 +417,7 @@ dialog::backdrop { background: rgb(20 63 41 / 0.55); }
 .toast--erro { background: var(--pimenta); }
 .toast--ok { background: var(--verde); }
 
-/* ============ Painel do restaurante ============ */
+/* Painel do restaurante */
 .painel-topo {
   background: var(--verde);
   color: var(--branco);
@@ -516,7 +516,7 @@ dialog::backdrop { background: rgb(20 63 41 / 0.55); }
 .estoque__item button.esgotado { border-color: var(--pimenta); color: var(--pimenta); }
 .estoque__item--automatico button { border-style: dashed; }
 
-/* ============ Celular ============ */
+/* Celular */
 @media (max-width: 860px) {
   .loja { grid-template-columns: 1fr; }
 

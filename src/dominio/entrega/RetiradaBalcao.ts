@@ -14,7 +14,7 @@ export class RetiradaBalcao extends Modalidade {
     return 0;
   }
 
-  // Sem a etapa SAIU_PARA_ENTREGA: de PRONTO vai direto para ENTREGUE (cliente retirou).
+  // não tem SAIU_PARA_ENTREGA, vai de PRONTO direto para ENTREGUE
   getFluxo(): StatusPedido[] {
     return [
       StatusPedido.CONFIRMADO,

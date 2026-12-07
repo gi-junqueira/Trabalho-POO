@@ -8,22 +8,18 @@ import { StatusPedido } from "./StatusPedido";
 
 export interface RegistroStatus {
   status: StatusPedido;
-  data: string; // ISO
+  data: string; // data em ISO
 }
 
-// A classe central do sistema. Ela garante o CICLO DE VIDA do pedido:
-//   - só dá para mexer nos itens enquanto é RASCUNHO
-//   - só confirma com itens, modalidade e pagamento válidos
-//   - o status só anda para frente, seguindo o fluxo da modalidade
-//   - só cancela antes de entrar em preparo
-// Nada de fora consegue colocar o pedido em um estado inválido (ENCAPSULAMENTO).
+// classe principal. controla o ciclo de vida do pedido, então ninguém de fora
+// consegue deixar ele num estado inválido
 export class Pedido {
   private readonly itens: ItemPedido[] = [];
   private status = StatusPedido.RASCUNHO;
   private historico: RegistroStatus[] = [{ status: StatusPedido.RASCUNHO, data: new Date().toISOString() }];
   private modalidade: Modalidade | null = null;
   private pagamento: FormaPagamento | null = null;
-  private resumoConfirmado: ResumoValores | null = null; // valores "congelados" na confirmação
+  private resumoConfirmado: ResumoValores | null = null; // valores salvos no momento da confirmação
 
   constructor(
     public readonly id: number,
@@ -34,7 +30,7 @@ export class Pedido {
     }
   }
 
-  // ---------- Montagem (só em RASCUNHO) ----------
+  // Montagem (só em RASCUNHO)
 
   adicionarItem(item: ItemCardapio, quantidade = 1, adicionais: Adicional[] = []): void {
     this.garantirRascunho();
@@ -66,9 +62,9 @@ export class Pedido {
     this.pagamento = pagamento;
   }
 
-  // ---------- Valores ----------
+  // Valores
 
-  /** Depois de confirmado, devolve sempre os valores da confirmação (promoções podem mudar depois). */
+  // depois de confirmado usa os valores salvos, já que a promoção pode mudar
   calcularResumo(calculadora: CalculadoraDePreco): ResumoValores {
     if (this.resumoConfirmado) {
       return this.resumoConfirmado;
@@ -86,7 +82,7 @@ export class Pedido {
     return preparo + (this.modalidade?.getTempoAdicional() ?? 0);
   }
 
-  // ---------- Ciclo de vida ----------
+  // Ciclo de vida
 
   confirmar(calculadora: CalculadoraDePreco): void {
     this.garantirRascunho();
@@ -104,13 +100,13 @@ export class Pedido {
     }
 
     const resumo = calculadora.calcular(this.itens, this.modalidade, this.pagamento);
-    this.pagamento.validar(resumo.total); // ex.: dinheiro insuficiente lança erro aqui
+    this.pagamento.validar(resumo.total); // lança erro se o dinheiro não der
 
     this.resumoConfirmado = resumo;
     this.mudarStatus(StatusPedido.CONFIRMADO);
   }
 
-  /** Próxima etapa do pedido, ou null se não houver. Quem define o caminho é a modalidade. */
+  // próximo status segundo a modalidade, ou null se acabou
   getProximoStatus(): StatusPedido | null {
     if (this.status === StatusPedido.RASCUNHO || this.estaFinalizado() || !this.modalidade) {
       return null;
@@ -120,7 +116,7 @@ export class Pedido {
     return fluxo[fluxo.indexOf(this.status) + 1] ?? null;
   }
 
-  /** Restaurante avança para a próxima etapa. */
+  // restaurante passa o pedido para próxima etapa
   avancarStatus(): StatusPedido {
     if (this.status === StatusPedido.RASCUNHO) {
       throw new Error("O pedido ainda não foi confirmado pelo cliente.");
@@ -136,7 +132,7 @@ export class Pedido {
     return proximo;
   }
 
-  /** Regra: só cancela antes de entrar em preparo. */
+  // só dá para cancelar antes de ir pro preparo
   podeCancelar(): boolean {
     return this.status === StatusPedido.RASCUNHO || this.status === StatusPedido.CONFIRMADO;
   }
@@ -155,7 +151,7 @@ export class Pedido {
     return this.status === StatusPedido.ENTREGUE || this.status === StatusPedido.CANCELADO;
   }
 
-  // ---------- Getters (somente leitura) ----------
+  // Getters
 
   getStatus(): StatusPedido {
     return this.status;
@@ -177,23 +173,10 @@ export class Pedido {
     return this.historico;
   }
 
-  // ---------- Reconstrução de um pedido salvo (usado pelo repositório) ----------
-  //
-  // Em vez de um método de instância público (como o antigo restaurarEstado), que
-  // deixaria qualquer código pular um pedido já existente direto para ENTREGUE,
-  // a restauração é uma FÁBRICA ESTÁTICA: ela só cria um objeto NOVO. Um pedido
-  // que já está em memória continua mudando de estado apenas pelas regras
-  // (confirmar, avancarStatus, cancelar).
-  //
-  // Por estar dentro da classe, a fábrica pode mexer nos campos privados, então:
-  //  - os itens salvos entram SEM a checagem de disponibilidade (essa regra vale
-  //    só para montar um pedido novo; um item esgotado hoje não invalida um
-  //    pedido feito ontem);
-  //  - o estado salvo passa por uma checagem de coerência antes de ser aceito.
-  //
-  // Meio-termo consciente: o TypeScript não tem "friend"/visibilidade de pacote,
-  // então a fábrica continua acessível a qualquer código. O ganho é que ela não
-  // altera pedidos existentes e recusa estados incoerentes.
+  // Restauração (usado pelo repositório)
+
+  // fábrica estática para não deixar alterar pedido já existente. ignora se o item
+  // esgotou depois, mas confere se o estado salvo faz sentido
 
   static restaurar(dados: {
     id: number;
@@ -222,7 +205,7 @@ export class Pedido {
     return this.resumoConfirmado;
   }
 
-  // ---------- Privados ----------
+  // Privados
 
   private garantirRascunho(): void {
     if (this.status !== StatusPedido.RASCUNHO) {
@@ -230,7 +213,7 @@ export class Pedido {
     }
   }
 
-  /** Recusa um estado salvo que as regras do pedido nunca teriam produzido. */
+  // barra estados que as regras nunca deixariam acontecer
   private validarEstadoRestaurado(): void {
     const ultimo = this.historico[this.historico.length - 1];
 
@@ -243,7 +226,7 @@ export class Pedido {
     }
 
     if (this.status === StatusPedido.CANCELADO) {
-      // Só cancela antes do preparo: o status anterior tem que ser RASCUNHO ou CONFIRMADO.
+      // cancelado só pode ter vindo de RASCUNHO ou CONFIRMADO
       const anterior = this.historico[this.historico.length - 2]?.status;
       if (anterior !== StatusPedido.RASCUNHO && anterior !== StatusPedido.CONFIRMADO) {
         throw new Error(`Pedido #${this.id}: cancelamento salvo depois do preparo.`);
@@ -251,7 +234,7 @@ export class Pedido {
       return;
     }
 
-    // Daqui para frente o pedido foi confirmado: precisa ter o que confirmar() exige.
+    // daqui para frente já foi confirmado, então tem que ter o que confirmar() pede
     if (this.itens.length === 0 || !this.modalidade || !this.pagamento || !this.resumoConfirmado) {
       throw new Error(`Pedido #${this.id}: pedido ${this.status} salvo sem itens, modalidade, pagamento ou valores.`);
     }

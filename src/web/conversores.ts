@@ -12,13 +12,9 @@ import { Pix } from "../dominio/pagamento/Pix";
 import { CalculadoraDePreco } from "../dominio/pedido/CalculadoraDePreco";
 import { Pedido } from "../dominio/pedido/Pedido";
 
-// O site conversa com o servidor em JSON. Este arquivo traduz:
-//   JSON que chega do navegador  →  objetos do domínio (com todas as validações)
-//   objetos do domínio           →  JSON que vai para o navegador
-// Repare: aqui não há regra de negócio. Preço, taxa, desconto, status...
-// tudo é perguntado aos objetos do domínio.
+// converte JSON <-> objetos do domínio. nenhuma regra de negócio aqui
 
-// ---------- O que o navegador envia ----------
+// O que o navegador envia
 
 export interface ItemEntrada {
   itemId: string;
@@ -61,7 +57,7 @@ export function criarPagamento(dados: PagamentoEntrada): FormaPagamento {
   }
 }
 
-/** Adiciona os itens do carrinho ao pedido. Qualquer regra violada vira um erro. */
+// joga os itens do carrinho no pedido (lança erro se quebrar alguma regra)
 export function adicionarItens(pedido: Pedido, cardapio: Cardapio, itens: ItemEntrada[]): void {
   for (const entrada of itens ?? []) {
     pedido.adicionarItem(
@@ -72,7 +68,7 @@ export function adicionarItens(pedido: Pedido, cardapio: Cardapio, itens: ItemEn
   }
 }
 
-// ---------- O que o servidor devolve ----------
+// O que o servidor devolve
 
 export function itemParaJson(item: ItemCardapio) {
   return {

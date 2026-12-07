@@ -5,7 +5,7 @@ import { PromocaoValorMinimo } from "../dominio/promocao/PromocaoValorMinimo";
 
 export function criarPromocoesAtivas(): Promocao[] {
   return [
-    new PromocaoValorMinimo(10, 8000), // 10% acima de R$ 80,00
+    new PromocaoValorMinimo(10, 8000), // 10% acima de R$ 80
     new PromocaoLevePague("refri", "Refrigerantes lata", 3, 2),
     new PromocaoCategoria("COMBO", 5)
   ];

@@ -1,5 +1,4 @@
-// Dados só de APRESENTAÇÃO (ícone e texto de vitrine). Preço, disponibilidade
-// e regras vêm sempre do servidor.
+// só coisa visual (ícone, descrição). preço e regras vêm do servidor
 
 export const VITRINE = {
   xburger: { icone: "🍔", texto: "Pão brioche, blend de 160 g, queijo prato, alface e tomate." },
@@ -18,7 +17,7 @@ export const CATEGORIAS = [
   { id: "COMBO", nome: "Combos" }
 ];
 
-/** Nome de cada status do ponto de vista do cliente. */
+// como o cliente vê cada status
 export function nomeStatus(status, tipoModalidade) {
   const nomes = {
     RASCUNHO: "Montando o pedido",
@@ -32,7 +31,7 @@ export function nomeStatus(status, tipoModalidade) {
   return nomes[status] ?? status;
 }
 
-/** Texto do botão que leva o pedido para o próximo status (painel do restaurante). */
+// texto do botão de avançar status no painel
 export function acaoParaStatus(proximo, tipoModalidade) {
   const acoes = {
     EM_PREPARO: "Iniciar preparo",
@@ -43,7 +42,7 @@ export function acaoParaStatus(proximo, tipoModalidade) {
   return acoes[proximo] ?? "Avançar";
 }
 
-/** Bairros atendidos e distância até o restaurante. Distrito Rural fica fora do raio de propósito. */
+// bairros e distância em km (Distrito Rural fica fora do raio de propósito)
 export const BAIRROS = [
   { nome: "Centro", km: 1.2 },
   { nome: "Jardim das Flores", km: 2.8 },

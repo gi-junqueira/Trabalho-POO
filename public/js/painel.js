@@ -1,6 +1,4 @@
-// Painel do restaurante: os pedidos em colunas por status.
-// O botão de cada pedido mostra a PRÓXIMA etapa, que vem do domínio (pedido.proximoStatus),
-// e "Cancelar" só aparece quando o domínio diz que pode (pedido.podeCancelar).
+// painel do restaurante. próximo status e se pode cancelar vêm prontos do servidor
 
 import { api, avisar, hora, reais, texto } from "./api.js";
 import { acaoParaStatus } from "./apresentacao.js";
@@ -61,7 +59,7 @@ function ficha(pedido) {
     </article>`;
 }
 
-// ---------- Cardápio do dia ----------
+// Cardápio do dia
 
 async function desenharEstoque(itens) {
   itens ??= await api("/cardapio");
@@ -80,7 +78,7 @@ async function desenharEstoque(itens) {
   }).join("");
 }
 
-// ---------- Eventos ----------
+// Eventos
 
 $("#quadro").addEventListener("click", async e => {
   const avancar = e.target.closest("[data-avancar]");

@@ -1,5 +1,4 @@
-// Comunicação com o servidor e pequenos utilitários de tela.
-// Nada de regra de negócio aqui: o navegador pergunta, o domínio (no servidor) decide.
+// chamadas pro servidor + uns helpers de tela. regra de negócio fica no backend
 
 export async function api(caminho, corpo) {
   const resposta = await fetch(`/api${caminho}`, {
@@ -11,14 +10,14 @@ export async function api(caminho, corpo) {
   const dados = await resposta.json();
 
   if (!resposta.ok) {
-    // Mensagem da regra de negócio que o domínio lançou (ex.: "Bacon não pode ser adicionado...")
+    // mensagem de erro que veio do domínio
     throw new Error(dados.erro ?? "Algo deu errado. Tente de novo.");
   }
 
   return dados;
 }
 
-/** Centavos → "R$ 12,90" */
+// centavos -> "R$ 12,90"
 export function reais(centavos) {
   return (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
@@ -43,7 +42,7 @@ export function avisar(mensagem, tipo = "erro") {
   setTimeout(() => toast.remove(), 4000);
 }
 
-/** Escapa texto para usar dentro de HTML com segurança. */
+// escapa texto para jogar no innerHTML sem risco
 export function texto(valor) {
   const div = document.createElement("div");
   div.textContent = String(valor);

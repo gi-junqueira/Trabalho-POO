@@ -14,7 +14,7 @@ import { Pedido, RegistroStatus } from "../dominio/pedido/Pedido";
 import { StatusPedido } from "../dominio/pedido/StatusPedido";
 import { PedidoRepository } from "./PedidoRepository";
 
-// Formato do pedido dentro do arquivo JSON (só dados, sem métodos).
+// como o pedido fica salvo no JSON
 interface PedidoData {
   id: number;
   cliente: string;
@@ -32,7 +32,7 @@ interface PedidoData {
 export class JsonPedidoRepository implements PedidoRepository {
   constructor(
     private readonly arquivo: string,
-    private readonly cardapio: Cardapio // necessário para reconstruir os itens a partir dos códigos
+    private readonly cardapio: Cardapio // para achar os itens pelo código
   ) {}
 
   async salvar(pedido: Pedido): Promise<void> {
@@ -62,7 +62,7 @@ export class JsonPedidoRepository implements PedidoRepository {
     return Math.max(0, ...this.carregarDados().map(p => p.id)) + 1;
   }
 
-  // ---------- Objeto -> dados ----------
+  // Objeto -> dados
 
   private paraDados(pedido: Pedido): PedidoData {
     return {
@@ -101,12 +101,10 @@ export class JsonPedidoRepository implements PedidoRepository {
     return pagamento ? { tipo: pagamento.getTipo() } : null;
   }
 
-  // ---------- Dados -> objeto ----------
+  // Dados -> objeto
 
   private paraPedido(dados: PedidoData): Pedido {
-    // Restaura um item SALVO (não é "adicionar item novo"): o ItemPedido ainda
-    // valida quantidade e adicionais, mas a disponibilidade atual do cardápio
-    // não importa, porque o item pode ter esgotado depois que o pedido foi feito.
+    // não checa disponibilidade aqui, o item pode ter esgotado depois do pedido
     const itens = dados.itens.map(
       itemData =>
         new ItemPedido(

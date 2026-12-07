@@ -1,7 +1,7 @@
 import { ItemPedido } from "../pedido/ItemPedido";
 import { Promocao } from "./Promocao";
 
-/** Ex.: "Leve 3 Refrigerantes, pague 2". */
+// ex: leve 3 refris, pague 2
 export class PromocaoLevePague implements Promocao {
   readonly descricao: string;
 

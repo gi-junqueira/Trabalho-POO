@@ -1,9 +1,8 @@
 import { Pedido } from "../dominio/pedido/Pedido";
 
-// Mesmo padrão do JogoRepository do RPG: o resto do sistema só conhece esta interface.
-// Trocar JSON por SQLite ou Prisma = criar outra classe que implementa esta interface.
+// mesma ideia do JogoRepository do RPG. para trocar de banco é só implementar essa interface
 export interface PedidoRepository {
-  /** Insere ou atualiza o pedido. */
+  // insere ou atualiza
   salvar(pedido: Pedido): Promise<void>;
   buscar(id: number): Promise<Pedido>;
   listar(): Promise<Pedido[]>;

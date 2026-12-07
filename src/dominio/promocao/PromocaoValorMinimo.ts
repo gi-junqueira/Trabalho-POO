@@ -2,7 +2,7 @@ import { formatarReais, porcentagem } from "../../util/moeda";
 import { ItemPedido } from "../pedido/ItemPedido";
 import { Promocao } from "./Promocao";
 
-/** Ex.: "10% de desconto em pedidos acima de R$ 80,00". */
+// ex: 10% off acima de R$ 80
 export class PromocaoValorMinimo implements Promocao {
   readonly descricao: string;
 

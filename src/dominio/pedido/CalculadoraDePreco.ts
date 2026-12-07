@@ -3,22 +3,17 @@ import { FormaPagamento } from "../pagamento/FormaPagamento";
 import { Promocao } from "../promocao/Promocao";
 import { ItemPedido } from "./ItemPedido";
 
-/** Fotografia dos valores de um pedido. Todos os valores em centavos. */
+// valores do pedido, tudo em centavos
 export interface ResumoValores {
   subtotal: number;
   desconto: number;
   promocaoAplicada: string | null;
   taxaEntrega: number;
-  ajustePagamento: number; // negativo = desconto do Pix
+  ajustePagamento: number; // negativo quando é desconto (Pix)
   total: number;
 }
 
-// Responsável por UMA coisa: calcular o valor final.
-// Ordem do cálculo:
-//   1) subtotal dos itens
-//   2) desconto da MELHOR promoção (promoções não acumulam)
-//   3) taxa de entrega (calculada sobre o valor já com desconto)
-//   4) ajuste da forma de pagamento (ex.: 5% off no Pix)
+// ordem: subtotal -> melhor promoção (não acumulam) -> taxa de entrega -> ajuste do pagamento
 export class CalculadoraDePreco {
   constructor(private readonly promocoes: Promocao[]) {}
 
@@ -54,7 +49,7 @@ export class CalculadoraDePreco {
     let melhor: { desconto: number; promocao: Promocao | null } = { desconto: 0, promocao: null };
 
     for (const promocao of this.promocoes) {
-      // POLIMORFISMO via interface: cada promoção calcula do seu jeito.
+      // cada promoção calcula o desconto do seu jeito
       const desconto = Math.min(promocao.calcularDesconto(itens, subtotal), subtotal);
 
       if (desconto > melhor.desconto) {

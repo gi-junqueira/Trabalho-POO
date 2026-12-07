@@ -1,6 +1,5 @@
-// Tela do cliente: cardápio, sacola, checkout e acompanhamento.
-// Toda conta (subtotal, promoção, taxa, total, troco, tempo) é feita pelo DOMÍNIO no servidor:
-// a cada mudança na sacola, o site chama /api/pedidos/simular e só mostra o resultado.
+// tela do cliente. as contas são feitas no servidor via /api/pedidos/simular,
+// aqui a gente só mostra o resultado
 
 import { api, avisar, hora, reais, texto } from "./api.js";
 import { BAIRROS, CATEGORIAS, VITRINE, nomeStatus } from "./apresentacao.js";
@@ -14,7 +13,7 @@ let quantidadeJanela = 1;
 let numeroSimulacao = 0;
 let temporizadorAcompanhamento = null;
 
-// ---------------- Início ----------------
+// Início
 
 async function iniciar() {
   const [info, itens] = await Promise.all([api("/info"), api("/cardapio")]);
@@ -73,7 +72,7 @@ function cartaoItem(item) {
     </button>`;
 }
 
-// ---------------- Janela do item ----------------
+// Janela do item
 
 function abrirItem(id) {
   itemAberto = cardapio.find(i => i.id === id);
@@ -113,13 +112,9 @@ function adicionarDaJanela() {
   }, `${itemAberto.nome} na sacola.`);
 }
 
-// ---------------- Sacola ----------------
+// Sacola
 
-/**
- * Aplica uma mudança na sacola e pede ao domínio para recalcular.
- * Se o domínio recusar (ex.: mais de 3 adicionais, quantidade acima do limite),
- * a mudança é desfeita e a mensagem da regra aparece na tela.
- */
+// muda a sacola e recalcula; se o servidor recusar, desfaz e mostra o erro
 async function mudarSacola(mudanca, mensagemOk) {
   const anterior = structuredClone(sacola);
   mudanca();
@@ -162,7 +157,7 @@ async function simular() {
 
   const numero = ++numeroSimulacao;
   const resultado = await api("/pedidos/simular", montarEntrada());
-  if (numero !== numeroSimulacao) return; // chegou uma resposta mais nova
+  if (numero !== numeroSimulacao) return; // já chegou resposta mais nova, ignora
 
   desenharSacola(resultado);
 }
@@ -209,13 +204,13 @@ async function fazerPedido() {
     $("#sacola").classList.remove("sacola--aberta");
     mostrarAcompanhamento(pedido.id);
   } catch (erro) {
-    avisar(erro.message); // ex.: "Valor em dinheiro insuficiente..."
+    avisar(erro.message); // ex: dinheiro insuficiente
   } finally {
     botao.disabled = false;
   }
 }
 
-// ---------------- Acompanhamento ----------------
+// Acompanhamento
 
 function mostrarAcompanhamento(id) {
   $("#tela-loja").hidden = true;
@@ -232,7 +227,7 @@ function mostrarAcompanhamento(id) {
 
   clearInterval(temporizadorAcompanhamento);
   atualizar();
-  temporizadorAcompanhamento = setInterval(atualizar, 3000); // o restaurante muda o status no painel
+  temporizadorAcompanhamento = setInterval(atualizar, 3000); // fica checando se o restaurante mudou o status
 }
 
 function desenharAcompanhamento(pedido) {
@@ -270,7 +265,7 @@ async function voltarParaLoja() {
   clearInterval(temporizadorAcompanhamento);
   $("#tela-acompanhamento").hidden = true;
   $("#tela-loja").hidden = false;
-  cardapio = await api("/cardapio"); // pode ter item esgotado agora
+  cardapio = await api("/cardapio"); // recarrega, algum item pode ter esgotado
   desenharCardapio();
   mostrarLinkUltimoPedido();
 }
@@ -287,7 +282,7 @@ function mostrarLinkUltimoPedido() {
   if (id) $("#acompanhar").onclick = e => { e.preventDefault(); mostrarAcompanhamento(Number(id)); };
 }
 
-// ---------------- Eventos ----------------
+// Eventos
 
 function ligarEventos() {
   $("#cardapio").addEventListener("click", e => {
@@ -322,7 +317,7 @@ function ligarEventos() {
     });
   });
 
-  // Qualquer mudança no checkout recalcula no domínio.
+  // mudou algo no checkout, recalcula
   const recalcular = () => simular().catch(erro => avisar(erro.message));
   document.querySelectorAll("[name=modalidade], [name=pagamento]").forEach(r => r.addEventListener("change", () => {
     $("#campos-entrega").hidden = document.querySelector("[name=modalidade]:checked").value !== "ENTREGA";

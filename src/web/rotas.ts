@@ -14,7 +14,7 @@ import {
   pedidoParaJson
 } from "./conversores";
 
-// API REST que o site usa. Cada rota é curta: recebe, chama o domínio/serviço, responde.
+// rotas da API, só recebem, chamam o domínio e respondem
 export function criarRotas(
   cardapio: Cardapio,
   servico: ServicoPedidos,
@@ -23,7 +23,7 @@ export function criarRotas(
   const rotas = Router();
   const calculadora = servico.getCalculadora();
 
-  // ---------- Informações do restaurante (as regras vêm das constantes do domínio) ----------
+  // Info do restaurante
 
   rotas.get("/info", (_req, res) => {
     res.json({
@@ -37,13 +37,13 @@ export function criarRotas(
     });
   });
 
-  // ---------- Cardápio ----------
+  // Cardápio
 
   rotas.get("/cardapio", (_req, res) => {
     res.json(cardapio.listarItens().map(itemParaJson));
   });
 
-  /** Restaurante marca um item como esgotado ou disponível. */
+  // marca item como esgotado/disponível
   rotas.post("/cardapio/:id/disponibilidade", (req, res) => {
     const item = cardapio.buscarItem(req.params.id);
     if (req.body.disponivel) item.marcarDisponivel();
@@ -51,13 +51,10 @@ export function criarRotas(
     res.json(cardapio.listarItens().map(itemParaJson));
   });
 
-  // ---------- Cliente ----------
+  // Cliente
 
-  /**
-   * Calcula o pedido SEM salvar: o carrinho chama esta rota a cada mudança
-   * para mostrar subtotal, promoção, taxa e total — calculados pelo domínio.
-   * Problemas na entrega ou no pagamento voltam como avisos (o cliente ainda está preenchendo).
-   */
+  // simula o pedido sem salvar. erro de entrega/pagamento volta como aviso,
+  // já que o cliente ainda tá preenchendo
   rotas.post("/pedidos/simular", async (req, res) => {
     const entrada = req.body as PedidoEntrada;
     const pedido = await servico.iniciarPedido(entrada.cliente?.trim() || "Cliente");
@@ -87,7 +84,7 @@ export function criarRotas(
     res.json({ ...pedidoParaJson(pedido, calculadora), avisos });
   });
 
-  /** Confirma o pedido. Aqui qualquer regra violada impede a confirmação. */
+  // confirma de verdade, aqui qualquer erro barra
   rotas.post("/pedidos", async (req, res) => {
     const entrada = req.body as PedidoEntrada;
     const pedido = await servico.iniciarPedido(entrada.cliente ?? "");
@@ -105,7 +102,7 @@ export function criarRotas(
     res.json(pedidoParaJson(pedido, calculadora));
   });
 
-  // ---------- Restaurante ----------
+  // Restaurante
 
   rotas.get("/pedidos", async (_req, res) => {
     const pedidos = await servico.listarTodos();

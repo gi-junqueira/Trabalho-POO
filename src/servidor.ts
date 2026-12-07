@@ -7,24 +7,21 @@ import { CalculadoraDePreco } from "./dominio/pedido/CalculadoraDePreco";
 import { JsonPedidoRepository } from "./persistencia/JsonPedidoRepository";
 import { criarRotas } from "./web/rotas";
 
-// Ponto de entrada: monta o sistema (igual ao main do terminal) e o publica na web.
+// entrada da versão web, monta tudo igual ao main do terminal
 const cardapio = criarCardapioPadrao();
 const promocoes = criarPromocoesAtivas();
 const calculadora = new CalculadoraDePreco(promocoes);
-// Caminho do arquivo de pedidos configurável por ambiente.
-// Padrão: "dados/pedidos.json" (local). Em produção, aponte CAMINHO_PEDIDOS
-// para um disco persistente (ex.: "/data/pedidos.json") para os dados sobreviverem a restarts.
+// em produção dá para apontar CAMINHO_PEDIDOS para um disco persistente
 const caminhoPedidos = process.env.CAMINHO_PEDIDOS ?? "dados/pedidos.json";
 const repositorio = new JsonPedidoRepository(caminhoPedidos, cardapio);
 const servico = new ServicoPedidos(repositorio, calculadora);
 
 const app = express();
 app.use(express.json());
-app.use(express.static(join(__dirname, "..", "public"))); // o site (HTML, CSS, JS)
+app.use(express.static(join(__dirname, "..", "public"))); // front-end
 app.use("/api", criarRotas(cardapio, servico, promocoes));
 
-// Toda regra de negócio violada no domínio lança um Error.
-// Aqui ele vira uma resposta 400 com a mensagem, que o site mostra para o usuário.
+// erro de regra de negócio vira 400 com a mensagem pro site mostrar
 app.use((erro: unknown, _req: Request, res: Response, _next: NextFunction) => {
   res.status(400).json({ erro: erro instanceof Error ? erro.message : String(erro) });
 });
